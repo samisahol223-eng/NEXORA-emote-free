@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="NEXORA EMOTE — Free Fire emote collection and 5 player group tool.">
+<link rel="preload" href="emote-ids.js" as="script">
+<link rel="preload" href="assets/logo.jpg" as="image">
+<title>𝗡𝗘𝗫𝗢𝗥𝗔 𝗘𝗠𝗢𝗧𝗘</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  color-scheme:dark;
+  --bg:#050914;
+  --blue:#1677ff;
+  --light:#54a5ff;
+  --panel:#0c1830;
+}
+
+body{
+  margin:0 auto;
+  max-width:540px;
+  padding:0 14px 150px;
+  background:var(--bg);
+  color:#fff;
+  font:15px/1.5 system-ui,sans-serif;
+}
+
+.fx{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 10% 0%,#0755cc44,transparent 40%),
+    radial-gradient(circle at 90% 80%,#003caa33,transparent 40%),
+    #050914;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 -14px 14px;
+  padding:12px 14px;
+  background:#050914f5;
+  border-bottom:1px solid var(--blue);
+  box-shadow:0 4px 24px #1677ff33;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+#av{
+  width:46px;
+  height:46px;
+  flex:none;
+  border-radius:50%;
+  border:2px solid var(--blue);
+  object-fit:cover;
+  box-shadow:0 0 12px #1677ff77;
+}
+
+/* PREMIUM NEXORA EMOTE TITLE */
+
+h1{
+  font-size:22px;
+  font-weight:1000;
+  letter-spacing:1.5px;
+  line-height:1.2;
+  margin:0;
+  white-space:nowrap;
+
+  background:linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #9ed8ff 20%,
+    #1685ff 45%,
+    #e5f5ff 65%,
+    #54a5ff 85%,
+    #ffffff 100%
+  );
+
+  background-size:250% auto;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  filter:none;
+
+  animation:nexoraTitle 4s linear infinite;
+}
+
+@keyframes nexoraTitle{
+  0%{background-position:0% center}
+  100%{background-position:250% center}
+}
+
+.brand small{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#75bdff;
+  text-shadow:0 0 8px #1677ff;
+}
+
+button,input{
+  font:inherit;
+  color:white;
+}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:9px;
+  border-radius:12px;
+  background:#0b1730;
+  border:1px solid #24518b;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--light);
+  box-shadow:0 0 10px #1677ff44;
+}
+
+#rb{
+  background:#0c1c38;
+  border:1px solid var(--blue);
+  padding:8px 14px;
+  border-radius:30px;
+  flex:none;
+}
+
+#rm{
+  position:absolute;
+  top:100%;
+  left:10px;
+  right:10px;
+  max-height:60vh;
+  overflow:auto;
+  background:#09152b;
+  border:1px solid #1677ff66;
+  border-radius:16px;
+  padding:8px;
+}
+
+#rm button{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:11px;
+  background:none;
+  text-align:left;
+  border-radius:10px;
+}
+
+#rm button.on{
+  background:#1456b8;
+}
+
+.panel,.tc{
+  background:#0b1730;
+  border:1px solid #1677ff55;
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:14px;
+  box-shadow:0 0 15px #1677ff12;
+}
+
+.panel h3,.tc h2{
+  margin:0 0 12px;
+  color:#fff;
+  text-shadow:0 0 12px #1677ff;
+}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.uid5{
+  grid-column:1/-1;
+}
+
+.uid5 input{
+  width:100%;
+}
+
+
+#f{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:12px;
+}
+
+#f button{
+  padding:7px 14px;
+  border-radius:25px;
+  border:1px solid var(--blue);
+  background:#0b1730;
+  color:#fff;
+}
+
+#f button.on{
+  background:#1266d8;
+  box-shadow:0 0 12px #1677ff55;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:linear-gradient(160deg,#13294b,#09152b);
+  border:1px solid #1677ff55;
+  border-radius:13px;
+  padding:8px 6px;
+  text-align:center;
+}
+
+.card .emoji{
+  width:100%;
+  height:90px;
+  object-fit:contain;
+  display:block;
+  border-radius:8px;
+}
+
+.card b{
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.card small{
+  font-size:10px;
+  color:#9dbce9;
+  margin:4px;
+}
+
+.send{
+  width:100%;
+  padding:7px;
+  border-radius:8px;
+  background:linear-gradient(100deg,#0754c9,#1685ff);
+  margin-top:6px;
+}
+
+#more{
+  width:100%;
+  padding:13px;
+  margin-top:14px;
+  border:1px solid var(--blue);
+  border-radius:12px;
+  background:#0c1c38;
+}
+
+.tc{
+  text-align:center;
+  margin-top:10px;
+}
+
+.tc input{
+  text-align:center;
+  padding:15px;
+}
+
+#s{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(100deg,#0754c9,#1685ff);
+}
+
+#st{
+  min-height:70px;
+  margin-top:12px;
+  padding:12px;
+  border:1px dashed #1677ff66;
+  border-radius:14px;
+  color:#aaa;
+  white-space:pre-line;
+}
+
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  max-width:540px;
+  margin:auto;
+  display:flex;
+  z-index:10;
+  background:#080f20f5;
+  border-top:1px solid var(--blue);
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+}
+
+nav button{
+  flex:1;
+  background:none;
+  color:#8a9bb8;
+  font-size:13px;
+  padding:5px;
+}
+
+nav span{
+  display:block;
+  font-size:23px;
+}
+
+nav button.on{
+  color:#54a5ff;
+  text-shadow:0 0 12px #1677ff;
+}
+
+#m{
+  position:fixed;
+  bottom:85px;
+  left:14px;
+  right:14px;
+  max-width:512px;
+  margin:auto;
+  padding:12px;
+  background:#0754c9;
+  color:white;
+  border-radius:12px;
+  text-align:center;
+  z-index:20;
+  display:none;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+@media(max-width:380px){
+  h1{font-size:18px}
+  .brand{gap:7px}
+  #av{width:40px;height:40px}
+  #rb{padding:7px 9px;font-size:12px}
+}
+
+@media(max-width:350px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* NEXORA PREMIUM UI REFRESH — layout and behavior remain compatible */
+:root{
+  --bg:#070b16;
+  --blue:#4b8dff;
+  --light:#83d7ff;
+  --panel:#101a30;
+  --nx-line:rgba(112,166,255,.20);
+  --nx-glow:rgba(45,123,255,.18);
+}
+html{background:#070b16;scroll-behavior:smooth}
+body{
+  max-width:560px;
+  padding:0 15px calc(112px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(37,104,221,.24),transparent 48%),
+    radial-gradient(ellipse at 100% 62%,rgba(93,44,190,.10),transparent 38%),
+    #070b16;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.08px;
+}
+.fx{
+  background:
+    radial-gradient(circle at 8% 5%,rgba(26,117,255,.12),transparent 34%),
+    radial-gradient(circle at 92% 78%,rgba(117,76,255,.10),transparent 38%),
+    transparent;
+  pointer-events:none;
+}
+header{
+  margin:0 -15px 17px;
+  padding:13px 15px;
+  background:rgba(7,12,25,.88);
+  border-bottom:1px solid rgba(100,164,255,.28);
+  box-shadow:0 10px 34px rgba(0,0,0,.22);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#av{
+  width:44px;height:44px;
+  border:1.5px solid #7ac7ff;
+  box-shadow:0 0 0 4px rgba(64,142,255,.09),0 0 22px rgba(42,130,255,.28);
+}
+h1{
+  font-size:clamp(17px,4.7vw,23px);
+  letter-spacing:1.7px;
+  font-weight:950;
+  background:linear-gradient(100deg,#f5fbff 0%,#9bd8ff 24%,#5594ff 52%,#d6c4ff 76%,#fff 100%);
+  background-size:220% auto;
+  animation:nexoraTitle 5s linear infinite;
+}
+.brand small{
+  margin-top:3px;
+  color:#91bfff;
+  letter-spacing:2.4px;
+  font-size:9px;
+}
+#rb{
+  padding:9px 12px;
+  border:1px solid rgba(112,178,255,.42);
+  background:linear-gradient(135deg,rgba(24,58,110,.92),rgba(13,27,54,.95));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.18);
+  font-size:12px;
+  font-weight:750;
+}
+.panel,.tc{
+  position:relative;
+  overflow:hidden;
+  padding:15px;
+  border:1px solid var(--nx-line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(18,31,56,.96),rgba(10,18,35,.97));
+  box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035);
+}
+.panel h3,.tc h2{
+  letter-spacing:.2px;
+  text-shadow:0 0 18px rgba(69,145,255,.28);
+}
+input{
+  min-height:45px;
+  padding:12px 13px;
+  border:1px solid rgba(104,153,220,.23);
+  border-radius:12px;
+  background:rgba(5,12,26,.72);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+input:focus{
+  border-color:#69b6ff;
+  box-shadow:0 0 0 3px rgba(60,145,255,.12);
+}
+#f{gap:8px}
+#f button{
+  padding:8px 13px;
+  border:1px solid rgba(105,158,235,.25);
+  background:rgba(8,18,37,.9);
+  color:#b8c9e8;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.45px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+#f button.on{
+  border-color:rgba(113,190,255,.7);
+  background:linear-gradient(120deg,#1554ad,#287fe9);
+  color:#fff;
+  box-shadow:0 5px 16px rgba(21,102,220,.22);
+}
+.grid{gap:9px}
+.card{
+  padding:8px 7px 9px;
+  border:1px solid rgba(102,157,239,.20);
+  border-radius:15px;
+  background:linear-gradient(155deg,rgba(24,43,76,.98),rgba(10,19,37,.98));
+  box-shadow:0 7px 17px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.035);
+  content-visibility:auto;
+  contain-intrinsic-size:190px;
+}
+.card .emoji{
+  height:94px;
+  border-radius:10px;
+  background:radial-gradient(ellipse,rgba(70,131,220,.12),transparent 72%);
+}
+.card b{font-size:11px;line-height:1.35}
+.card small{color:#91afd9}
+.send,#s{
+  min-height:38px;
+  border:1px solid rgba(145,204,255,.24);
+  background:linear-gradient(110deg,#1456bd,#238cff 60%,#536dff);
+  box-shadow:0 5px 14px rgba(18,100,220,.19),inset 0 1px rgba(255,255,255,.17);
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.65px;
+  transition:filter .15s ease,transform .15s ease,opacity .15s ease;
+}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
+#more{
+  padding:13px;
+  border:1px solid rgba(112,177,255,.35);
+  background:linear-gradient(120deg,rgba(16,43,83,.98),rgba(16,30,59,.98));
+  font-weight:800;
+}
+.tc{
+  margin-top:12px;
+  padding:22px 16px;
+  border-radius:22px;
+}
+.tc p{color:#9fb5d8}
+#s{width:100%;min-height:48px;border-radius:13px}
+#st{
+  min-height:76px;
+  border:1px solid rgba(102,166,255,.22);
+  background:rgba(5,13,28,.56);
+  color:#c4d5f2;
+  text-align:left;
+  line-height:1.55;
+}
+nav{
+  max-width:560px;
+  padding:8px 9px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(7,13,27,.91);
+  border-top:1px solid rgba(112,174,255,.25);
+  box-shadow:0 -12px 30px rgba(0,0,0,.24);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+nav button{
+  border-radius:12px;
+  font-weight:750;
+  transition:background .15s ease,color .15s ease;
+}
+nav button.on{background:rgba(40,112,220,.13);color:#83caff}
+nav span{font-size:21px}
+#m{
+  border:1px solid rgba(157,207,255,.28);
+  background:linear-gradient(120deg,#1557b9,#267de8);
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  font-weight:700;
+}
+#rm{
+  border:1px solid rgba(112,178,255,.28);
+  background:rgba(8,18,37,.97);
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+  backdrop-filter:blur(14px);
+}
+#rm button{border:1px solid transparent}
+#rm button.on{background:#174d99;border-color:rgba(125,190,255,.25)}
+@media(max-width:380px){
+  body{padding-left:11px;padding-right:11px}
+  header{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
+  .panel{padding:12px}
+  .card .emoji{height:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+
+/* NEXORA / SIGNAL-FLARE — bespoke editorial gaming interface.
+   Visual layer only: existing app structure, assets, and API behavior are untouched. */
+:root{
+  color-scheme:dark;
+  --bg:#101311;
+  --blue:#ff5a3d;
+  --light:#c6ff70;
+  --panel:#191f1b;
+  --nx-line:rgba(198,255,112,.17);
+  --nx-glow:rgba(255,90,61,.16);
+}
+html{
+  background:#101311;
+  scroll-behavior:smooth;
+}
+body{
+  max-width:560px;
+  padding:0 15px calc(116px + env(safe-area-inset-bottom));
+  color:#f4f1e8;
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(255,90,61,.16),transparent 35%),
+    radial-gradient(ellipse at 100% 42%,rgba(198,255,112,.075),transparent 32%),
+    linear-gradient(155deg,#111512 0%,#0c100e 58%,#171a16 100%);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.12px;
+}
+.fx{
+  pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 0 48%,rgba(255,255,255,.012) 48.1% 48.4%,transparent 48.5%),
+    radial-gradient(circle at 88% 12%,rgba(198,255,112,.08),transparent 28%),
+    radial-gradient(circle at 8% 80%,rgba(255,90,61,.07),transparent 30%),
+    transparent;
+}
+header{
+  margin:0 -15px 18px;
+  padding:14px 15px;
+  background:rgba(13,17,14,.91);
+  border-bottom:1px solid rgba(198,255,112,.25);
+  box-shadow:0 12px 34px rgba(0,0,0,.34);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.brand{gap:11px}
+#av{
+  width:45px;height:45px;
+  border:2px solid #c6ff70;
+  border-radius:14px;
+  box-shadow:0 0 0 4px rgba(198,255,112,.07),5px 5px 0 rgba(255,90,61,.22);
+}
+/* Custom wordmark treatment: typography only; original text remains unchanged. */
+h1{
+  position:relative;
+  margin:0;
+  font-size:clamp(18px,5vw,24px);
+  line-height:1;
+  font-weight:1000;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+  color:#f7f4e9;
+  -webkit-text-fill-color:#f7f4e9;
+  background:none;
+  text-shadow:2px 2px 0 #ff5a3d, -1px -1px 0 rgba(198,255,112,.30);
+  animation:none;
+}
+.brand small{
+  margin-top:5px;
+  color:#c6ff70;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:none;
+}
+button,input{font-family:inherit}
+button{
+  transition:transform .16s ease,filter .16s ease,border-color .16s ease,background .16s ease;
+}
+button:active{transform:translateY(1px) scale(.985)}
+#rb{
+  padding:9px 12px;
+  border:1px solid rgba(198,255,112,.38);
+  border-radius:9px 9px 9px 2px;
+  background:#202820;
+  color:#eaffc7;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+  box-shadow:3px 3px 0 rgba(255,90,61,.48);
+}
+#rm{
+  background:rgba(18,23,19,.98);
+  border:1px solid rgba(198,255,112,.25);
+  border-radius:12px;
+  box-shadow:0 18px 38px rgba(0,0,0,.48);
+  backdrop-filter:blur(16px);
+}
+#rm button{
+  border:1px solid transparent;
+  border-radius:8px;
+  color:#e8e8dc;
+  font-size:12px;
+  font-weight:800;
+}
+#rm button.on{
+  background:rgba(198,255,112,.13);
+  border-color:rgba(198,255,112,.25);
+  color:#d9ff9f;
+}
+.panel,.tc{
+  position:relative;
+  overflow:hidden;
+  padding:16px;
+  border:1px solid rgba(198,255,112,.16);
+  border-radius:17px 17px 17px 4px;
+  background:
+    linear-gradient(145deg,rgba(31,39,32,.96),rgba(19,24,20,.98));
+  box-shadow:0 14px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);
+}
+.panel:before,.tc:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:46px;height:3px;
+  background:#ff5a3d;
+  box-shadow:42px 0 0 #c6ff70;
+}
+.panel h3,.tc h2{
+  margin:2px 0 13px;
+  color:#f6f2e7;
+  font-weight:950;
+  letter-spacing:.65px;
+  text-shadow:2px 2px 0 rgba(255,90,61,.22);
+}
+input{
+  min-height:45px;
+  padding:12px 13px;
+  color:#f4f1e8;
+  border:1px solid rgba(221,231,211,.15);
+  border-radius:9px;
+  background:rgba(8,12,9,.72);
+  outline:none;
+}
+input::placeholder{color:#899389}
+input:focus{
+  border-color:#c6ff70;
+  box-shadow:0 0 0 3px rgba(198,255,112,.10);
+}
+#f{gap:7px}
+#f button{
+  padding:8px 12px;
+  border:1px solid rgba(198,255,112,.18);
+  border-radius:7px 7px 7px 2px;
+  background:#151c17;
+  color:#c6cfc3;
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:1px;
+}
+#f button.on{
+  color:#151a14;
+  border-color:#c6ff70;
+  background:#c6ff70;
+  box-shadow:3px 3px 0 rgba(255,90,61,.40);
+}
+.grid{gap:10px}
+.card{
+  padding:8px 7px 9px;
+  border:1px solid rgba(198,255,112,.17);
+  border-radius:12px 12px 12px 3px;
+  background:linear-gradient(155deg,#222b24,#151b17);
+  box-shadow:0 9px 18px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.04);
+  content-visibility:auto;
+  contain-intrinsic-size:190px;
+}
+.card .emoji{
+  height:94px;
+  border-radius:8px;
+  background:
+    linear-gradient(135deg,rgba(255,90,61,.07),transparent 55%),
+    radial-gradient(ellipse,rgba(198,255,112,.08),transparent 72%);
+}
+.card b{
+  color:#f4f1e8;
+  font-size:11px;
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:.1px;
+}
+.card small{
+  color:#a6b2a4;
+  font-size:9px;
+  letter-spacing:.5px;
+}
+.send,#s{
+  min-height:38px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:7px 7px 7px 2px;
+  background:linear-gradient(105deg,#ff5a3d,#e94b36);
+  color:#fff8ef;
+  box-shadow:3px 3px 0 rgba(198,255,112,.72);
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:1.4px;
+}
+#more{
+  padding:13px;
+  border:1px solid rgba(198,255,112,.32);
+  border-radius:9px 9px 9px 2px;
+  background:#1b251d;
+  color:#eaffc7;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.tc{
+  margin-top:12px;
+  padding:24px 16px;
+  text-align:left;
+}
+.tc h2{
+  font-size:23px;
+  letter-spacing:1px;
+}
+.tc p{
+  color:#aeb9aa;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+.tc input{text-align:left}
+#s{
+  width:100%;
+  min-height:48px;
+  border-radius:9px 9px 9px 2px;
+}
+#st{
+  min-height:76px;
+  padding:13px;
+  border:1px dashed rgba(198,255,112,.27);
+  border-radius:9px;
+  background:rgba(8,12,9,.58);
+  color:#d2ddcf;
+  text-align:left;
+  line-height:1.55;
+}
+nav{
+  max-width:560px;
+  padding:8px 9px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(13,17,14,.94);
+  border-top:1px solid rgba(198,255,112,.20);
+  box-shadow:0 -12px 30px rgba(0,0,0,.34);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+nav button{
+  border-radius:9px;
+  color:#89958a;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+nav button.on{
+  color:#d8ff9b;
+  background:rgba(198,255,112,.09);
+  text-shadow:1px 1px 0 rgba(255,90,61,.42);
+}
+nav span{font-size:21px}
+#m{
+  border:1px solid rgba(198,255,112,.28);
+  border-radius:9px 9px 9px 2px;
+  background:#202a22;
+  color:#edffe0;
+  box-shadow:0 12px 28px rgba(0,0,0,.38);
+  font-weight:850;
+}
+button:disabled{opacity:.58}
+@media(max-width:380px){
+  body{padding-left:11px;padding-right:11px}
+  header{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
+  .panel{padding:12px}
+  .card .emoji{height:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* NEXORA KEY VERIFICATION GATE */
+#nexoraKeyGate{
+  position:fixed; inset:0; z-index:999999;
+  display:flex; align-items:center; justify-content:center;
+  padding:22px; background:rgba(3,8,20,.98);
+  backdrop-filter:blur(12px);
+}
+#nexoraKeyGate[hidden]{display:none!important}
+.nx-key-card{
+  width:100%; max-width:390px; padding:26px 22px;
+  border:1px solid #1677ff; border-radius:22px;
+  background:linear-gradient(160deg,#10284a,#071225);
+  box-shadow:0 0 35px #1677ff44; text-align:center;
+}
+.nx-key-card h2{margin:0 0 8px;color:#fff;font-size:24px;letter-spacing:1px}
+.nx-key-card p{margin:0 0 20px;color:#a9c9f4;font-size:13px}
+#nexoraAccessKey{
+  width:100%;padding:15px;border-radius:12px;
+  border:1px solid #24518b;background:#071225;color:#fff;
+  text-align:center;font-size:20px;font-weight:800;letter-spacing:5px;
+  text-transform:uppercase;outline:none;
+}
+#nexoraVerifyBtn{
+  width:100%;margin-top:12px;padding:14px;border-radius:12px;
+  color:#fff;font-weight:800;background:linear-gradient(100deg,#0754c9,#1685ff);
+}
+#nexoraKeyMessage{min-height:22px;margin-top:12px;color:#ff9292;font-size:13px}
+
+
+/* NEXORA // OBSIDIAN + VOLT — unified non-blue theme */
+:root{
+  color-scheme:dark;
+  --bg:#090c0a;
+  --blue:#c6ff70;
+  --light:#e1ffab;
+  --panel:#151b15;
+  --nx-accent:#c6ff70;
+  --nx-hot:#ff6548;
+}
+html{background:#090c0a}
+body{
+  background:#090c0a;
+  color:#f2f6ed;
+  -webkit-tap-highlight-color:transparent;
+}
+.fx{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(198,255,112,.12),transparent 42%),
+    radial-gradient(ellipse at 100% 82%,rgba(255,101,72,.09),transparent 38%),
+    #090c0a;
+}
+header{
+  background:rgba(9,12,10,.96);
+  border-bottom:1px solid rgba(198,255,112,.36);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+#av{
+  border-color:var(--nx-accent);
+  box-shadow:0 0 0 3px rgba(198,255,112,.10);
+}
+h1{
+  background:linear-gradient(100deg,#f7ffe9 0%,#c6ff70 48%,#ff8b65 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:none;
+  filter:none;
+}
+.brand small{color:#c6ff70;text-shadow:none}
+button,input{color:#f2f6ed}
+input{
+  background:#121812;
+  border:1px solid #354331;
+}
+input:focus{
+  border-color:#c6ff70;
+  box-shadow:0 0 0 3px rgba(198,255,112,.10);
+}
+#rb,#rm{
+  background:#151d15;
+  border-color:rgba(198,255,112,.34);
+}
+#rm button.on{background:#34452a}
+.panel,.tc{
+  background:linear-gradient(150deg,#171e17,#101510);
+  border-color:rgba(198,255,112,.20);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.panel h3,.tc h2{text-shadow:none}
+#f button{
+  background:#151d15;
+  border-color:#3b4934;
+}
+#f button.on{
+  background:#35472a;
+  border-color:#c6ff70;
+  box-shadow:inset 0 0 0 1px rgba(198,255,112,.16);
+}
+.card{
+  background:linear-gradient(155deg,#1b241a,#111711);
+  border-color:rgba(198,255,112,.18);
+  box-shadow:0 5px 14px rgba(0,0,0,.16);
+}
+.card small{color:#aebda6}
+.send,#s,#nexoraVerifyBtn{
+  background:linear-gradient(105deg,#c6ff70,#9bdc4d);
+  color:#11170d;
+  border-color:rgba(255,255,255,.16);
+  box-shadow:3px 3px 0 rgba(255,101,72,.62);
+}
+#more{
+  background:#182117;
+  border-color:rgba(198,255,112,.32);
+  color:#eaffc7;
+}
+#st{
+  border-color:rgba(198,255,112,.30);
+  background:rgba(8,12,9,.58);
+  color:#dce8d5;
+}
+nav{
+  background:rgba(13,17,14,.96);
+  border-top:1px solid rgba(198,255,112,.22);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+nav button.on{
+  color:#d8ff9b;
+  background:rgba(198,255,112,.10);
+  text-shadow:none;
+}
+#m{
+  background:#202a22;
+  border-color:rgba(198,255,112,.30);
+  color:#edffe0;
+}
+#nexoraKeyGate{
+  background:rgba(5,8,5,.97);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.nx-key-card{
+  border-color:rgba(198,255,112,.42);
+  background:linear-gradient(155deg,#1b241a,#101510);
+  box-shadow:0 18px 55px rgba(0,0,0,.5);
+}
+.nx-key-card p{color:#b8c6b0}
+#nexoraAccessKey{
+  border-color:#3b4934;
+  background:#101610;
+  color:#f2f6ed;
+}
+#nexoraVerifyBtn{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border-radius:10px;
+  font-weight:900;
+}
+button:focus-visible{
+  outline:2px solid #c6ff70;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  h1{animation:none}
+}
+
+</style>
+</head>
+
+
+
+<body>
+
+<div id="nexoraKeyGate" role="dialog" aria-modal="true" aria-label="NEXORA Key Verification">
+  <div class="nx-key-card">
+    <h2>NEXORA EMOTE</h2>
+    <p>ওয়েবসাইটে প্রবেশ করতে আপনার Access Key দিন</p>
+    <input id="nexoraAccessKey" type="text" maxlength="12"
+      placeholder="ENTER KEY" autocomplete="off" autocapitalize="characters">
+    <button id="nexoraVerifyBtn" type="button">VERIFY KEY</button>
+    <div id="nexoraKeyMessage" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(()=>{
+  /* Change this value whenever you want a different access key. */
+  const VALID_ACCESS_KEY = "NX27S9";
+  const VERIFIED_FLAG = "nexora_access_verified_v1";
+
+  const gate = document.getElementById("nexoraKeyGate");
+  const input = document.getElementById("nexoraAccessKey");
+  const button = document.getElementById("nexoraVerifyBtn");
+  const message = document.getElementById("nexoraKeyMessage");
+
+  try {
+    if (localStorage.getItem(VERIFIED_FLAG) === "yes") {
+      gate.hidden = true;
+      return;
+    }
+  } catch (_) {}
+
+  function verify(){
+    const entered = input.value.trim().toUpperCase();
+    if (entered === VALID_ACCESS_KEY) {
+      try { localStorage.setItem(VERIFIED_FLAG, "yes"); } catch (_) {}
+      gate.hidden = true;
+      document.body.style.overflow = "";
+    } else {
+      message.textContent = "ভুল Key! আবার চেষ্টা করুন।";
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  document.body.style.overflow = "hidden";
+  button.addEventListener("click", verify);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") verify();
+  });
+  input.focus();
+})();
+</script>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  color-scheme:dark;
+  --bg:#050914;
+  --blue:#1677ff;
+  --light:#54a5ff;
+  --panel:#0c1830;
+}
+
+body{
+  margin:0 auto;
+  max-width:540px;
+  padding:0 14px 150px;
+  background:var(--bg);
+  color:#fff;
+  font:15px/1.5 system-ui,sans-serif;
+}
+
+.fx{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 10% 0%,#0755cc44,transparent 40%),
+    radial-gradient(circle at 90% 80%,#003caa33,transparent 40%),
+    #050914;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 -14px 14px;
+  padding:12px 14px;
+  background:#050914f5;
+  border-bottom:1px solid var(--blue);
+  box-shadow:0 4px 24px #1677ff33;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+#av{
+  width:46px;
+  height:46px;
+  flex:none;
+  border-radius:50%;
+  border:2px solid var(--blue);
+  object-fit:cover;
+  box-shadow:0 0 12px #1677ff77;
+}
+
+/* PREMIUM NEXORA EMOTE TITLE */
+
+h1{
+  font-size:22px;
+  font-weight:1000;
+  letter-spacing:1.5px;
+  line-height:1.2;
+  margin:0;
+  white-space:nowrap;
+
+  background:linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #9ed8ff 20%,
+    #1685ff 45%,
+    #e5f5ff 65%,
+    #54a5ff 85%,
+    #ffffff 100%
+  );
+
+  background-size:250% auto;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  filter:none;
+
+  animation:nexoraTitle 4s linear infinite;
+}
+
+@keyframes nexoraTitle{
+  0%{background-position:0% center}
+  100%{background-position:250% center}
+}
+
+.brand small{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#75bdff;
+  text-shadow:0 0 8px #1677ff;
+}
+
+button,input{
+  font:inherit;
+  color:white;
+}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:9px;
+  border-radius:12px;
+  background:#0b1730;
+  border:1px solid #24518b;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--light);
+  box-shadow:0 0 10px #1677ff44;
+}
+
+#rb{
+  background:#0c1c38;
+  border:1px solid var(--blue);
+  padding:8px 14px;
+  border-radius:30px;
+  flex:none;
+}
+
+#rm{
+  position:absolute;
+  top:100%;
+  left:10px;
+  right:10px;
+  max-height:60vh;
+  overflow:auto;
+  background:#09152b;
+  border:1px solid #1677ff66;
+  border-radius:16px;
+  padding:8px;
+}
+
+#rm button{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:11px;
+  background:none;
+  text-align:left;
+  border-radius:10px;
+}
+
+#rm button.on{
+  background:#1456b8;
+}
+
+.panel,.tc{
+  background:#0b1730;
+  border:1px solid #1677ff55;
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:14px;
+  box-shadow:0 0 15px #1677ff12;
+}
+
+.panel h3,.tc h2{
+  margin:0 0 12px;
+  color:#fff;
+  text-shadow:0 0 12px #1677ff;
+}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.uid5{
+  grid-column:1/-1;
+}
+
+.uid5 input{
+  width:100%;
+}
+
+
+#f{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:12px;
+}
+
+#f button{
+  padding:7px 14px;
+  border-radius:25px;
+  border:1px solid var(--blue);
+  background:#0b1730;
+  color:#fff;
+}
+
+#f button.on{
+  background:#1266d8;
+  box-shadow:0 0 12px #1677ff55;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:linear-gradient(160deg,#13294b,#09152b);
+  border:1px solid #1677ff55;
+  border-radius:13px;
+  padding:8px 6px;
+  text-align:center;
+}
+
+.card .emoji{
+  width:100%;
+  height:90px;
+  object-fit:contain;
+  display:block;
+  border-radius:8px;
+}
+
+.card b{
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.card small{
+  font-size:10px;
+  color:#9dbce9;
+  margin:4px;
+}
+
+.send{
+  width:100%;
+  padding:7px;
+  border-radius:8px;
+  background:linear-gradient(100deg,#0754c9,#1685ff);
+  margin-top:6px;
+}
+
+#more{
+  width:100%;
+  padding:13px;
+  margin-top:14px;
+  border:1px solid var(--blue);
+  border-radius:12px;
+  background:#0c1c38;
+}
+
+.tc{
+  text-align:center;
+  margin-top:10px;
+}
+
+.tc input{
+  text-align:center;
+  padding:15px;
+}
+
+#s{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(100deg,#0754c9,#1685ff);
+}
+
+#st{
+  min-height:70px;
+  margin-top:12px;
+  padding:12px;
+  border:1px dashed #1677ff66;
+  border-radius:14px;
+  color:#aaa;
+  white-space:pre-line;
+}
+
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  max-width:540px;
+  margin:auto;
+  display:flex;
+  z-index:10;
+  background:#080f20f5;
+  border-top:1px solid var(--blue);
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+}
+
+nav button{
+  flex:1;
+  background:none;
+  color:#8a9bb8;
+  font-size:13px;
+  padding:5px;
+}
+
+nav span{
+  display:block;
+  font-size:23px;
+}
+
+nav button.on{
+  color:#54a5ff;
+  text-shadow:0 0 12px #1677ff;
+}
+
+#m{
+  position:fixed;
+  bottom:85px;
+  left:14px;
+  right:14px;
+  max-width:512px;
+  margin:auto;
+  padding:12px;
+  background:#0754c9;
+  color:white;
+  border-radius:12px;
+  text-align:center;
+  z-index:20;
+  display:none;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+@media(max-width:380px){
+  h1{font-size:18px}
+  .brand{gap:7px}
+  #av{width:40px;height:40px}
+  #rb{padding:7px 9px;font-size:12px}
+}
+
+@media(max-width:350px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* NEXORA PREMIUM UI REFRESH — layout and behavior remain compatible */
+:root{
+  --bg:#070b16;
+  --blue:#4b8dff;
+  --light:#83d7ff;
+  --panel:#101a30;
+  --nx-line:rgba(112,166,255,.20);
+  --nx-glow:rgba(45,123,255,.18);
+}
+html{background:#070b16;scroll-behavior:smooth}
+body{
+  max-width:560px;
+  padding:0 15px calc(112px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(37,104,221,.24),transparent 48%),
+    radial-gradient(ellipse at 100% 62%,rgba(93,44,190,.10),transparent 38%),
+    #070b16;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.08px;
+}
+.fx{
+  background:
+    radial-gradient(circle at 8% 5%,rgba(26,117,255,.12),transparent 34%),
+    radial-gradient(circle at 92% 78%,rgba(117,76,255,.10),transparent 38%),
+    transparent;
+  pointer-events:none;
+}
+header{
+  margin:0 -15px 17px;
+  padding:13px 15px;
+  background:rgba(7,12,25,.88);
+  border-bottom:1px solid rgba(100,164,255,.28);
+  box-shadow:0 10px 34px rgba(0,0,0,.22);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#av{
+  width:44px;height:44px;
+  border:1.5px solid #7ac7ff;
+  box-shadow:0 0 0 4px rgba(64,142,255,.09),0 0 22px rgba(42,130,255,.28);
+}
+h1{
+  font-size:clamp(17px,4.7vw,23px);
+  letter-spacing:1.7px;
+  font-weight:950;
+  background:linear-gradient(100deg,#f5fbff 0%,#9bd8ff 24%,#5594ff 52%,#d6c4ff 76%,#fff 100%);
+  background-size:220% auto;
+  animation:nexoraTitle 5s linear infinite;
+}
+.brand small{
+  margin-top:3px;
+  color:#91bfff;
+  letter-spacing:2.4px;
+  font-size:9px;
+}
+#rb{
+  padding:9px 12px;
+  border:1px solid rgba(112,178,255,.42);
+  background:linear-gradient(135deg,rgba(24,58,110,.92),rgba(13,27,54,.95));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.18);
+  font-size:12px;
+  font-weight:750;
+}
+.panel,.tc{
+  position:relative;
+  overflow:hidden;
+  padding:15px;
+  border:1px solid var(--nx-line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(18,31,56,.96),rgba(10,18,35,.97));
+  box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035);
+}
+.panel h3,.tc h2{
+  letter-spacing:.2px;
+  text-shadow:0 0 18px rgba(69,145,255,.28);
+}
+input{
+  min-height:45px;
+  padding:12px 13px;
+  border:1px solid rgba(104,153,220,.23);
+  border-radius:12px;
+  background:rgba(5,12,26,.72);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+input:focus{
+  border-color:#69b6ff;
+  box-shadow:0 0 0 3px rgba(60,145,255,.12);
+}
+#f{gap:8px}
+#f button{
+  padding:8px 13px;
+  border:1px solid rgba(105,158,235,.25);
+  background:rgba(8,18,37,.9);
+  color:#b8c9e8;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.45px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+#f button.on{
+  border-color:rgba(113,190,255,.7);
+  background:linear-gradient(120deg,#1554ad,#287fe9);
+  color:#fff;
+  box-shadow:0 5px 16px rgba(21,102,220,.22);
+}
+.grid{gap:9px}
+.card{
+  padding:8px 7px 9px;
+  border:1px solid rgba(102,157,239,.20);
+  border-radius:15px;
+  background:linear-gradient(155deg,rgba(24,43,76,.98),rgba(10,19,37,.98));
+  box-shadow:0 7px 17px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.035);
+  content-visibility:auto;
+  contain-intrinsic-size:190px;
+}
+.card .emoji{
+  height:94px;
+  border-radius:10px;
+  background:radial-gradient(ellipse,rgba(70,131,220,.12),transparent 72%);
+}
+.card b{font-size:11px;line-height:1.35}
+.card small{color:#91afd9}
+.send,#s{
+  min-height:38px;
+  border:1px solid rgba(145,204,255,.24);
+  background:linear-gradient(110deg,#1456bd,#238cff 60%,#536dff);
+  box-shadow:0 5px 14px rgba(18,100,220,.19),inset 0 1px rgba(255,255,255,.17);
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.65px;
+  transition:filter .15s ease,transform .15s ease,opacity .15s ease;
+}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
+#more{
+  padding:13px;
+  border:1px solid rgba(112,177,255,.35);
+  background:linear-gradient(120deg,rgba(16,43,83,.98),rgba(16,30,59,.98));
+  font-weight:800;
+}
+.tc{
+  margin-top:12px;
+  padding:22px 16px;
+  border-radius:22px;
+}
+.tc p{color:#9fb5d8}
+#s{width:100%;min-height:48px;border-radius:13px}
+#st{
+  min-height:76px;
+  border:1px solid rgba(102,166,255,.22);
+  background:rgba(5,13,28,.56);
+  color:#c4d5f2;
+  text-align:left;
+  line-height:1.55;
+}
+nav{
+  max-width:560px;
+  padding:8px 9px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(7,13,27,.91);
+  border-top:1px solid rgba(112,174,255,.25);
+  box-shadow:0 -12px 30px rgba(0,0,0,.24);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+nav button{
+  border-radius:12px;
+  font-weight:750;
+  transition:background .15s ease,color .15s ease;
+}
+nav button.on{background:rgba(40,112,220,.13);color:#83caff}
+nav span{font-size:21px}
+#m{
+  border:1px solid rgba(157,207,255,.28);
+  background:linear-gradient(120deg,#1557b9,#267de8);
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  font-weight:700;
+}
+#rm{
+  border:1px solid rgba(112,178,255,.28);
+  background:rgba(8,18,37,.97);
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+  backdrop-filter:blur(14px);
+}
+#rm button{border:1px solid transparent}
+#rm button.on{background:#174d99;border-color:rgba(125,190,255,.25)}
+@media(max-width:380px){
+  body{padding-left:11px;padding-right:11px}
+  header{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
+  .panel{padding:12px}
+  .card .emoji{height:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* NEXORA: warm graphite + ember theme. Original logo, layout and app behavior preserved. */
+:root{
+  color-scheme:dark;
+  --bg:#11110f;
+  --blue:#e0a33b;
+  --light:#f3c96b;
+  --panel:#1b1a16;
+  --nx-line:rgba(235,177,76,.23);
+  --nx-glow:rgba(225,145,39,.13);
+}
+html{background:#11110f}
+body{
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(204,127,35,.16),transparent 48%),
+    radial-gradient(ellipse at 100% 75%,rgba(119,145,62,.10),transparent 38%),
+    #11110f;
+}
+.fx{
+  background:
+    radial-gradient(circle at 8% 5%,rgba(226,151,48,.10),transparent 34%),
+    radial-gradient(circle at 92% 78%,rgba(131,151,65,.09),transparent 38%),
+    transparent;
+}
+header{
+  background:rgba(17,17,15,.94);
+  border-bottom:1px solid rgba(226,164,65,.34);
+  box-shadow:0 10px 30px rgba(0,0,0,.30);
+}
+#av{
+  /* Keep the existing logo image and its original appearance. */
+  border:1.5px solid #d99a35;
+  box-shadow:0 0 0 4px rgba(217,154,53,.08),0 0 18px rgba(217,154,53,.18);
+}
+h1{
+  color:#f4e6c7;
+  background:none;
+  background-image:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  -webkit-text-fill-color:#f4e6c7;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  animation:none;
+  filter:none;
+  letter-spacing:1.55px;
+}
+.brand small{color:#d8ae68;text-shadow:none}
+#rb{
+  color:#f4e6c7;
+  border:1px solid rgba(226,164,65,.38);
+  background:linear-gradient(135deg,#302719,#211e17);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 16px rgba(0,0,0,.2);
+}
+#rm{
+  background:rgba(27,25,20,.98);
+  border:1px solid rgba(226,164,65,.28);
+}
+#rm button.on{background:#59401d;border-color:rgba(244,201,107,.28)}
+.panel,.tc{
+  border-color:rgba(226,164,65,.20);
+  background:linear-gradient(145deg,rgba(35,31,24,.97),rgba(22,21,18,.98));
+  box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+}
+.panel h3,.tc h2{text-shadow:0 0 16px rgba(226,164,65,.18)}
+input{
+  color:#f5eddf;
+  border-color:rgba(202,164,105,.24);
+  background:rgba(13,13,11,.76);
+}
+input:focus{
+  border-color:#dca64c;
+  box-shadow:0 0 0 3px rgba(220,166,76,.12);
+}
+#f button{
+  border-color:rgba(202,164,105,.23);
+  background:rgba(19,18,15,.92);
+  color:#d8cbb3;
+}
+#f button.on{
+  border-color:rgba(240,190,96,.68);
+  background:linear-gradient(120deg,#76501f,#a66b25);
+  color:#fff8e9;
+  box-shadow:0 5px 16px rgba(166,107,37,.20);
+}
+.card{
+  border-color:rgba(211,164,89,.20);
+  background:linear-gradient(155deg,rgba(49,40,27,.98),rgba(24,23,19,.98));
+}
+.card .emoji{
+  background:radial-gradient(ellipse,rgba(213,158,66,.10),transparent 72%);
+}
+.card small{color:#c3ad87}
+.send,#s{
+  color:#21180d;
+  border:1px solid rgba(255,226,166,.28);
+  background:linear-gradient(110deg,#bd7928,#e5b34e 62%,#e8d18a);
+  box-shadow:0 5px 14px rgba(130,79,20,.20),inset 0 1px rgba(255,255,255,.24);
+}
+#more{
+  color:#f2dfbd;
+  border-color:rgba(226,164,65,.32);
+  background:linear-gradient(120deg,#302719,#252117);
+}
+.tc p{color:#c8b99e}
+#st{
+  border-color:rgba(211,164,89,.24);
+  background:rgba(13,13,11,.58);
+  color:#dfd1b8;
+}
+nav{
+  background:rgba(18,18,15,.95);
+  border-top:1px solid rgba(226,164,65,.25);
+  box-shadow:0 -12px 30px rgba(0,0,0,.30);
+}
+nav button{color:#a99e88}
+nav button.on{
+  color:#edbd62;
+  background:rgba(205,143,48,.12);
+  text-shadow:0 0 10px rgba(205,143,48,.18);
+}
+#m{
+  color:#21180d;
+  border:1px solid rgba(255,226,166,.3);
+  background:linear-gradient(120deg,#bd7928,#e5b34e);
+}
+@media(prefers-reduced-motion:reduce){
+  h1{animation:none!important}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fx"></div>
+
+<header>
+  <div class="brand">
+    <img id="av" src="" alt="Logo">
+    <div>
+      <h1>𝐍𝐄𝐗𝐎𝐑𝐀 𝐄𝐌𝐎𝐓𝐄</h1>
+    </div>
+  </div>
+
+  <button id="rb" aria-expanded="false">🌍 Region</button>
+  <div id="rm" hidden></div>
+</header>
+
+<section id="a">
+
+  <div class="panel">
+
+    <input id="teamCode" inputmode="numeric"
+      placeholder="Team Code">
+
+    <div class="two">
+      <input id="uid1" inputmode="numeric" placeholder="UID 1">
+      <input id="uid2" inputmode="numeric" placeholder="UID 2">
+      <input id="uid3" inputmode="numeric" placeholder="UID 3">
+      <input id="uid4" inputmode="numeric" placeholder="UID 4">
+
+      <div class="uid5">
+        <input id="uid5" inputmode="numeric" placeholder="UID 5">
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🪩 Emote Collection</h3>
+
+    <input id="search" placeholder="🔍 Search Emote...">
+
+    <div id="f">
+      <button class="on" data-filter="ALL">ALL</button>
+      <button data-filter="EVOS">EVOS</button>
+      <button data-filter="RARE">RARE</button>
+      <button data-filter="EPIC">EPIC</button>
+      <button data-filter="MYTHIC">MYTHIC</button>
+      <button data-filter="ARTIFACT">ARTIFACT</button>
+      <button data-filter="UPCOMING">UPCOMING</button>
+    </div>
+  </div>
+
+  <p id="none" hidden>No Emote Found!</p>
+  <div class="grid" id="g"></div>
+  <button id="more">See More</button>
+
+</section>
+
+<section id="b" hidden>
+  <div class="tc">
+    <h2>Team Creation Bot</h2>
+    <p>Enter Free Fire UID</p>
+
+    <input id="u" inputmode="numeric"
+      placeholder="Enter Free Fire UID">
+
+    <button id="s">Create 5 Player</button>
+
+    <div id="st">Waiting for UID...</div>
+  </div>
+</section>
+
+<nav>
+  <button id="t1" class="on">
+    <span>🪩</span>
+    Emote
+  </button>
+
+  <button id="t2">
+    <span>⬠</span>
+    5 Group
+  </button>
+</nav>
+
+<div id="m" role="status"></div>
+
+<script src="emote-ids.js"></script>
+<script>
+document.getElementById("av").src = "assets/logo.jpg";
+const C=window.EMOTE_C,P={"909000072":"assets/P_909000072.jpg","909000138":"assets/P_909000138.jpg","909000141":"assets/P_909000141.jpg","909040014":"assets/P_909040014.jpg","909050021":"assets/P_909050021.jpg","909051002":"assets/P_909051002.jpg","909051018":"assets/P_909051018.jpg","909051019":"assets/P_909051019.jpg","909051020":"assets/P_909051020.jpg","909051021":"assets/P_909051021.jpg","909051022":"assets/P_909051022.jpg","909051023":"assets/P_909051023.jpg","909052001":"assets/P_909052001.jpg","909052002":"assets/P_909052002.jpg","909052003":"assets/P_909052003.jpg","909052004":"assets/P_909052004.jpg","909052005":"assets/P_909052005.jpg","909052006":"assets/P_909052006.jpg","909052007":"assets/P_909052007.jpg","909052008":"assets/P_909052008.jpg","909052009":"assets/P_909052009.jpg","909052010":"assets/P_909052010.jpg","909052011":"assets/P_909052011.jpg","909052012":"assets/P_909052012.jpg","909052013":"assets/P_909052013.jpg","909052014":"assets/P_909052014.jpg","909052015":"assets/P_909052015.jpg","909052016":"assets/P_909052016.jpg","909052021":"assets/P_909052021.jpg","909053001":"assets/P_909053001.jpg","909053002":"assets/P_909053002.jpg","909053003":"assets/P_909053003.jpg","909053004":"assets/P_909053004.jpg","909053005":"assets/P_909053005.jpg","909053006":"assets/P_909053006.jpg","909053007":"assets/P_909053007.jpg","909053008":"assets/P_909053008.jpg","909053009":"assets/P_909053009.jpg","909053010":"assets/P_909053010.jpg","909053011":"assets/P_909053011.jpg","909053013":"assets/P_909053013.jpg","909053014":"assets/P_909053014.jpg","909053015":"assets/P_909053015.jpg","909054001":"assets/P_909054001.jpg","909054002":"assets/P_909054002.jpg","909054003":"assets/P_909054003.jpg","909054004":"assets/P_909054004.jpg","909054005":"assets/P_909054005.jpg","909054006":"assets/P_909054006.jpg","909054007":"assets/P_909054007.jpg","909054008":"assets/P_909054008.jpg","909054009":"assets/P_909054009.jpg","909054010":"assets/P_909054010.jpg","909054011":"assets/P_909054011.jpg","909054012":"assets/P_909054012.jpg","909054013":"assets/P_909054013.jpg","909054014":"assets/P_909054014.jpg","909054015":"assets/P_909054015.jpg","909054016":"assets/P_909054016.jpg","909054017":"assets/P_909054017.jpg","909054019":"assets/P_909054019.jpg","909054020":"assets/P_909054020.jpg","909055001":"assets/P_909055001.jpg","909055002":"assets/P_909055002.jpg","909055003":"assets/P_909055003.jpg","909055004":"assets/P_909055004.jpg","909055005":"assets/P_909055005.jpg","909055006":"assets/P_909055006.jpg","909055007":"assets/P_909055007.jpg","909055008":"assets/P_909055008.jpg","909055009":"assets/P_909055009.jpg","909055010":"assets/P_909055010.jpg","909055011":"assets/P_909055011.jpg","909055012":"assets/P_909055012.jpg","909055013":"assets/P_909055013.jpg","909055015":"assets/P_909055015.jpg","909055016":"assets/P_909055016.jpg","909055017":"assets/P_909055017.jpg","909055018":"assets/P_909055018.jpg","909056001":"assets/P_909056001.jpg","909056002":"assets/P_909056002.jpg","909056003":"assets/P_909056003.jpg","909056004":"assets/P_909056004.jpg","909056005":"assets/P_909056005.jpg","909056007":"assets/P_909056007.jpg","909056008":"assets/P_909056008.jpg","909056009":"assets/P_909056009.jpg","909056010":"assets/P_909056010.jpg","909056011":"assets/P_909056011.jpg","909056012":"assets/P_909056012.jpg","909056013":"assets/P_909056013.jpg","909056014":"assets/P_909056014.jpg","909056015":"assets/P_909056015.jpg","909056016":"assets/P_909056016.jpg"},H={"909000001":"assets/H_909000001.jpg","909000003":"assets/H_909000003.jpg","909000002":"assets/H_909000002.jpg","909000004":"assets/H_909000004.jpg","909000005":"assets/H_909000005.jpg","909000006":"assets/H_909000006.jpg","909000007":"assets/H_909000007.jpg","909000008":"assets/H_909000008.jpg","909000009":"assets/H_909000009.jpg","909000010":"assets/H_909000010.jpg","909000011":"assets/H_909000011.jpg","909000012":"assets/H_909000012.jpg","909000013":"assets/H_909000013.jpg","909000014":"assets/H_909000014.jpg","909000015":"assets/H_909000015.jpg","909000016":"assets/H_909000016.jpg","909000017":"assets/H_909000017.jpg","909000018":"assets/H_909000018.jpg","909000019":"assets/H_909000019.jpg","909000020":"assets/H_909000020.jpg","909000021":"assets/H_909000021.jpg","909000022":"assets/H_909000022.jpg","909000023":"assets/H_909000023.jpg","909000024":"assets/H_909000024.jpg","909000025":"assets/H_909000025.jpg","909000026":"assets/H_909000026.jpg","909000027":"assets/H_909000027.jpg","909000028":"assets/H_909000028.jpg","909000029":"assets/H_909000029.jpg","909000031":"assets/H_909000031.jpg","909000032":"assets/H_909000032.jpg","909000033":"assets/H_909000033.jpg","909000034":"assets/H_909000034.jpg","909000036":"assets/H_909000036.jpg","909000037":"assets/H_909000037.jpg","909000038":"assets/H_909000038.jpg","909000039":"assets/H_909000039.jpg","909000040":"assets/H_909000040.jpg","909000041":"assets/H_909000041.jpg","909000042":"assets/H_909000042.jpg","909000043":"assets/H_909000043.jpg","909000044":"assets/H_909000044.jpg","909000045":"assets/H_909000045.jpg","909000046":"assets/H_909000046.jpg","909000047":"assets/H_909000047.jpg","909000048":"assets/H_909000048.jpg","909000049":"assets/H_909000049.jpg","909000051":"assets/H_909000051.jpg","909000052":"assets/H_909000052.jpg","909000053":"assets/H_909000053.jpg","909000054":"assets/H_909000054.jpg","909000055":"assets/H_909000055.jpg","909000056":"assets/H_909000056.jpg","909000057":"assets/H_909000057.jpg","909000058":"assets/H_909000058.jpg","909000059":"assets/H_909000059.jpg","909000060":"assets/H_909000060.jpg","909000061":"assets/H_909000061.jpg","909000062":"assets/H_909000062.jpg","909000063":"assets/H_909000063.jpg","909000064":"assets/H_909000064.jpg","909000065":"assets/H_909000065.jpg","909000066":"assets/H_909000066.jpg","909000067":"assets/H_909000067.jpg","909000068":"assets/H_909000068.jpg","909000069":"assets/H_909000069.jpg","909000070":"assets/H_909000070.jpg","909000071":"assets/H_909000071.jpg","909000073":"assets/H_909000073.jpg","909000074":"assets/H_909000074.jpg","909000075":"assets/H_909000075.jpg","909000076":"assets/H_909000076.jpg","909000077":"assets/H_909000077.jpg","909000078":"assets/H_909000078.jpg","909000079":"assets/H_909000079.jpg","909000080":"assets/H_909000080.jpg","909000081":"assets/H_909000081.jpg","909000082":"assets/H_909000082.jpg","909000083":"assets/H_909000083.jpg","909000084":"assets/H_909000084.jpg","909000085":"assets/H_909000085.jpg","909000086":"assets/H_909000086.jpg","909000087":"assets/H_909000087.jpg","909000088":"assets/H_909000088.jpg","909000089":"assets/H_909000089.jpg","909000090":"assets/H_909000090.jpg","909000091":"assets/H_909000091.jpg","909000092":"assets/H_909000092.jpg","909000093":"assets/H_909000093.jpg","909000094":"assets/H_909000094.jpg","909000095":"assets/H_909000095.jpg","909000096":"assets/H_909000096.jpg","909000097":"assets/H_909000097.jpg","909000098":"assets/H_909000098.jpg","909000099":"assets/H_909000099.jpg","909034014":"assets/H_909034014.jpg","909051009":"assets/H_909051009.jpg","909045001":"assets/H_909045001.jpg","909049021":"assets/H_909049021.jpg","909046008":"assets/H_909046008.jpg","909000121":"assets/H_909000121.jpg","909000123":"assets/H_909000123.jpg","909000124":"assets/H_909000124.jpg","909000125":"assets/H_909000125.jpg","909000126":"assets/H_909000126.jpg","909000127":"assets/H_909000127.jpg","909000128":"assets/H_909000128.jpg","909000129":"assets/H_909000129.jpg","909000130":"assets/H_909000130.jpg","909000131":"assets/H_909000131.jpg","909000132":"assets/H_909000132.jpg","909000133":"assets/H_909000133.jpg","909000134":"assets/H_909000134.jpg","909000135":"assets/H_909000135.jpg","909000136":"assets/H_909000136.jpg","909000137":"assets/H_909000137.jpg","909000139":"assets/H_909000139.jpg","909000140":"assets/H_909000140.jpg","909000143":"assets/H_909000143.jpg","909000144":"assets/H_909000144.jpg","909000145":"assets/H_909000145.jpg","909044007":"assets/H_909044007.jpg","909033001":"assets/H_909033001.jpg","909033002":"assets/H_909033002.jpg","909033003":"assets/H_909033003.jpg","909033004":"assets/H_909033004.jpg","909033005":"assets/H_909033005.jpg","909033006":"assets/H_909033006.jpg","909033007":"assets/H_909033007.jpg","909033008":"assets/H_909033008.jpg","909033009":"assets/H_909033009.jpg","909033010":"assets/H_909033010.jpg","909034001":"assets/H_909034001.jpg","909034002":"assets/H_909034002.jpg","909034003":"assets/H_909034003.jpg","909034004":"assets/H_909034004.jpg","909034005":"assets/H_909034005.jpg","909034006":"assets/H_909034006.jpg","909034007":"assets/H_909034007.jpg","909034008":"assets/H_909034008.jpg","909034009":"assets/H_909034009.jpg","909034010":"assets/H_909034010.jpg","909034011":"assets/H_909034011.jpg","909034012":"assets/H_909034012.jpg","909034013":"assets/H_909034013.jpg","909035001":"assets/H_909035001.jpg","909035005":"assets/H_909035005.jpg","909035006":"assets/H_909035006.jpg","909035007":"assets/H_909035007.jpg","909035008":"assets/H_909035008.jpg","909035009":"assets/H_909035009.jpg","909035010":"assets/H_909035010.jpg","909035011":"assets/H_909035011.jpg","909035012":"assets/H_909035012.jpg","909035013":"assets/H_909035013.jpg","909035014":"assets/H_909035014.jpg","909035015":"assets/H_909035015.jpg","909036001":"assets/H_909036001.jpg","909036002":"assets/H_909036002.jpg","909036003":"assets/H_909036003.jpg","909036004":"assets/H_909036004.jpg","909036005":"assets/H_909036005.jpg","909036006":"assets/H_909036006.jpg","909036008":"assets/H_909036008.jpg","909036009":"assets/H_909036009.jpg","909036010":"assets/H_909036010.jpg","909036011":"assets/H_909036011.jpg","909036012":"assets/H_909036012.jpg","909036014":"assets/H_909036014.jpg","909037001":"assets/H_909037001.jpg","909037002":"assets/H_909037002.jpg","909037003":"assets/H_909037003.jpg","909037004":"assets/H_909037004.jpg","909037005":"assets/H_909037005.jpg","909037006":"assets/H_909037006.jpg","909037007":"assets/H_909037007.jpg","909037008":"assets/H_909037008.jpg","909037009":"assets/H_909037009.jpg","909037010":"assets/H_909037010.jpg","909037011":"assets/H_909037011.jpg","909037012":"assets/H_909037012.jpg","909038001":"assets/H_909038001.jpg","909038003":"assets/H_909038003.jpg","909038004":"assets/H_909038004.jpg","909038005":"assets/H_909038005.jpg","909038006":"assets/H_909038006.jpg","909038008":"assets/H_909038008.jpg","909038009":"assets/H_909038009.jpg","909038010":"assets/H_909038010.jpg","909038011":"assets/H_909038011.jpg","909038012":"assets/H_909038012.jpg","909038013":"assets/H_909038013.jpg","909039001":"assets/H_909039001.jpg","909039002":"assets/H_909039002.jpg","909039003":"assets/H_909039003.jpg","909039004":"assets/H_909039004.jpg","909039005":"assets/H_909039005.jpg","909039006":"assets/H_909039006.jpg","909039007":"assets/H_909039007.jpg","909039008":"assets/H_909039008.jpg","909039009":"assets/H_909039009.jpg","909039010":"assets/H_909039010.jpg","909039011":"assets/H_909039011.jpg","909039012":"assets/H_909039012.jpg","909039013":"assets/H_909039013.jpg","909039014":"assets/H_909039014.jpg","909040001":"assets/H_909040001.jpg","909040002":"assets/H_909040002.jpg","909040003":"assets/H_909040003.jpg","909040004":"assets/H_909040004.jpg","909040005":"assets/H_909040005.jpg","909040006":"assets/H_909040006.jpg","909040008":"assets/H_909040008.jpg","909040009":"assets/H_909040009.jpg","909040010":"assets/H_909040010.jpg","909040011":"assets/H_909040011.jpg","909040012":"assets/H_909040012.jpg","909040013":"assets/H_909040013.jpg","909041001":"assets/H_909041001.jpg","909041002":"assets/H_909041002.jpg","909041003":"assets/H_909041003.jpg","909041004":"assets/H_909041004.jpg","909041005":"assets/H_909041005.jpg","909041006":"assets/H_909041006.jpg","909041007":"assets/H_909041007.jpg","909041008":"assets/H_909041008.jpg","909041009":"assets/H_909041009.jpg","909041010":"assets/H_909041010.jpg","909041011":"assets/H_909041011.jpg","909041012":"assets/H_909041012.jpg","909041013":"assets/H_909041013.jpg","909041014":"assets/H_909041014.jpg","909041015":"assets/H_909041015.jpg","909042001":"assets/H_909042001.jpg","909042002":"assets/H_909042002.jpg","909042003":"assets/H_909042003.jpg","909042004":"assets/H_909042004.jpg","909042005":"assets/H_909042005.jpg","909042006":"assets/H_909042006.jpg","909042007":"assets/H_909042007.jpg","909042008":"assets/H_909042008.jpg","909042009":"assets/H_909042009.jpg","909042011":"assets/H_909042011.jpg","909042012":"assets/H_909042012.jpg","909042013":"assets/H_909042013.jpg","909042016":"assets/H_909042016.jpg","909042017":"assets/H_909042017.jpg","909042018":"assets/H_909042018.jpg","909043001":"assets/H_909043001.jpg","909043002":"assets/H_909043002.jpg","909043003":"assets/H_909043003.jpg","909043004":"assets/H_909043004.jpg","909043005":"assets/H_909043005.jpg","909043006":"assets/H_909043006.jpg","909043007":"assets/H_909043007.jpg","909043008":"assets/H_909043008.jpg","909043009":"assets/H_909043009.jpg","909043010":"assets/H_909043010.jpg","909043013":"assets/H_909043013.jpg","909044001":"assets/H_909044001.jpg","909044002":"assets/H_909044002.jpg","909044003":"assets/H_909044003.jpg","909044004":"assets/H_909044004.jpg","909044005":"assets/H_909044005.jpg","909044006":"assets/H_909044006.jpg","909044008":"assets/H_909044008.jpg","909044009":"assets/H_909044009.jpg","909044010":"assets/H_909044010.jpg","909044011":"assets/H_909044011.jpg","909044012":"assets/H_909044012.jpg","909044015":"assets/H_909044015.jpg","909044016":"assets/H_909044016.jpg","909045002":"assets/H_909045002.jpg","909045003":"assets/H_909045003.jpg","909045004":"assets/H_909045004.jpg","909045005":"assets/H_909045005.jpg","909045006":"assets/H_909045006.jpg","909045007":"assets/H_909045007.jpg","909045008":"assets/H_909045008.jpg","909045009":"assets/H_909045009.jpg","909045010":"assets/H_909045010.jpg","909045011":"assets/H_909045011.jpg","909045012":"assets/H_909045012.jpg","909045015":"assets/H_909045015.jpg","909045016":"assets/H_909045016.jpg","909045017":"assets/H_909045017.jpg","909046001":"assets/H_909046001.jpg","909046002":"assets/H_909046002.jpg","909046003":"assets/H_909046003.jpg","909046004":"assets/H_909046004.jpg","909046005":"assets/H_909046005.jpg","909046006":"assets/H_909046006.jpg","909046007":"assets/H_909046007.jpg","909046009":"assets/H_909046009.jpg","909046010":"assets/H_909046010.jpg","909046011":"assets/H_909046011.jpg","909046012":"assets/H_909046012.jpg","909046013":"assets/H_909046013.jpg","909046014":"assets/H_909046014.jpg","909046015":"assets/H_909046015.jpg","909046016":"assets/H_909046016.jpg","909046017":"assets/H_909046017.jpg","909047001":"assets/H_909047001.jpg","909047002":"assets/H_909047002.jpg","909047003":"assets/H_909047003.jpg","909047004":"assets/H_909047004.jpg","909047005":"assets/H_909047005.jpg","909047006":"assets/H_909047006.jpg","909047007":"assets/H_909047007.jpg","909047008":"assets/H_909047008.jpg","909047009":"assets/H_909047009.jpg","909047010":"assets/H_909047010.jpg","909047011":"assets/H_909047011.jpg","909047012":"assets/H_909047012.jpg","909047013":"assets/H_909047013.jpg","909047015":"assets/H_909047015.jpg","909047016":"assets/H_909047016.jpg","909047017":"assets/H_909047017.jpg","909047018":"assets/H_909047018.jpg","909047019":"assets/H_909047019.jpg","909048001":"assets/H_909048001.jpg","909048002":"assets/H_909048002.jpg","909048003":"assets/H_909048003.jpg","909048004":"assets/H_909048004.jpg","909048005":"assets/H_909048005.jpg","909048006":"assets/H_909048006.jpg","909048007":"assets/H_909048007.jpg","909048008":"assets/H_909048008.jpg","909048009":"assets/H_909048009.jpg","909048010":"assets/H_909048010.jpg","909048011":"assets/H_909048011.jpg","909048012":"assets/H_909048012.jpg","909048013":"assets/H_909048013.jpg","909048014":"assets/H_909048014.jpg","909048015":"assets/H_909048015.jpg","909048016":"assets/H_909048016.jpg","909048017":"assets/H_909048017.jpg","909048018":"assets/H_909048018.jpg","909049001":"assets/H_909049001.jpg","909049002":"assets/H_909049002.jpg","909049003":"assets/H_909049003.jpg","909049004":"assets/H_909049004.jpg","909049005":"assets/H_909049005.jpg","909049006":"assets/H_909049006.jpg","909049007":"assets/H_909049007.jpg","909049008":"assets/H_909049008.jpg","909049009":"assets/H_909049009.jpg","909049010":"assets/H_909049010.jpg","909049011":"assets/H_909049011.jpg","909049012":"assets/H_909049012.jpg","909049013":"assets/H_909049013.jpg","909049014":"assets/H_909049014.jpg","909049015":"assets/H_909049015.jpg","909049016":"assets/H_909049016.jpg","909049017":"assets/H_909049017.jpg","909049018":"assets/H_909049018.jpg","909049019":"assets/H_909049019.jpg","909049020":"assets/H_909049020.jpg","909050002":"assets/H_909050002.jpg","909050003":"assets/H_909050003.jpg","909050004":"assets/H_909050004.jpg","909050005":"assets/H_909050005.jpg","909050006":"assets/H_909050006.jpg","909050008":"assets/H_909050008.jpg","909050009":"assets/H_909050009.jpg","909050010":"assets/H_909050010.jpg","909050011":"assets/H_909050011.jpg","909050012":"assets/H_909050012.jpg","909050013":"assets/H_909050013.jpg","909050014":"assets/H_909050014.jpg","909050015":"assets/H_909050015.jpg","909050016":"assets/H_909050016.jpg","909050017":"assets/H_909050017.jpg","909050018":"assets/H_909050018.jpg","909050019":"assets/H_909050019.jpg","909050020":"assets/H_909050020.jpg","909050026":"assets/H_909050026.jpg","909050027":"assets/H_909050027.jpg","909050028":"assets/H_909050028.jpg","909050029":"assets/H_909050029.jpg","909050030":"assets/H_909050030.jpg","909051001":"assets/H_909051001.jpg","909051003":"assets/H_909051003.jpg","909051004":"assets/H_909051004.jpg","909051005":"assets/H_909051005.jpg","909051006":"assets/H_909051006.jpg","909051007":"assets/H_909051007.jpg","909051008":"assets/H_909051008.jpg","909051010":"assets/H_909051010.jpg","909051011":"assets/H_909051011.jpg","909051012":"assets/H_909051012.jpg","909051013":"assets/H_909051013.jpg","909051014":"assets/H_909051014.jpg","909051015":"assets/H_909051015.jpg","909051016":"assets/H_909051016.jpg","909051017":"assets/H_909051017.jpg","909054004":"assets/H_909054004.jpg","909056005":"assets/H_909056005.jpg","909055007":"assets/H_909055007.jpg"},HD={},NM={"909000063": "Draco's Summon", "909000068": "Feeding Time", "909000075": "Cobra Rising", "909000081": "Draco's Soul", "909000085": "Born of Light", "909000090": "Blood Wraith", "909000098": "The Chosen Victor", "909033001": "Fireborn", "909033002": "Golden Feather", "909035007": "Weapon Magician", "909035012": "Howler's Rage", "909037011": "Drachen Tear", "909038010": "Cinder Summon", "909038012": "Achiever Flip", "909039011": "Crimson Doom", "909040010": "Chromasonic Shot", "909041005": "Diz My Popblaster", "909042008": "Ever Seen a Real Tiger?", "909049010": "P90 Surfer", "909051003": "Rain of Spikes", "909042007": "100", "909050065": "fireborn", "909045001": "cyclone", "909000020": "devilsmove", "909000023": "emote_22", "909000012": "pushup", "909000015": "dragonfist", "909000011": "mummydance", "909000006": "chicken", "909000008": "shootdance", "909000017": "jaguardance", "909000027": "gloriousspin", "909000005": "dab", "909000021": "emote_31", "909000002": "circle", "909000040": "emote_33", "909000024": "puffyride", "909000025": "petals", "909051012": "bow", "909051006": "emote_37", "909051008": "emote_38", "909051010": "motorbike", "909051005": "emote_40", "909051004": "shower", "909000010": "flowrs", "909000045": "iheartyou", "909000048": "whyohwhy", "909033004": "dropkick", "909039001": "festival", "909039006": "earthlyforce", "909040008": "birthofjustice", "909039013": "crimsontunes", "909041006": "dancepuppet", "909041015": "basudaradance", "909041003": "inosuke", "909041001": "thunderflash", "909041002": "whirlpool", "909043009": "speedsummon", "909044012": "zombified", "909045011": "foxyrun", "909045016": "naatunaatu", "909045017": "championswalk", "909049012": "flyingguns", "909045010": "flowersalute", "909046009": "magmaquake", "909048017": "throwin", "909048008": "targetpractice", "909047007": "lovemelovemenot", "909047003": "thousandyears", "909047012": "jkt48", "909047010": "matchcountdown", "909047006": "acceptancespeech", "909047004": "flutterdash", "909047001": "wontbowdown", "909051001": "angelic", "909050014": "mapread", "909033006": "booyahsparks", "909042012": "lamborghiniride", "909039012": "firebeasttamer", "909042001": "stirfryfrostfire", "909051016": "emote_78", "909050030": "emote_79", "909050029": "emote_80", "909050015": "tomato", "909049001": "bigdill", "909049004": "slapandtwist", "909050004": "foreheadpoke", "909049002": "handraise", "909045015": "floatingmeditation", "909039004": "scorpionfriend", "909041013": "csgm", "909036004": "grafficameraman", "909000014": "throne", "909000034": "pirateflag", "909000128": "rulersflag", "909000087": "championgrab", "909000141": "leapoffail", "909033005": "sitdown", "909037001": "reindeerfloat", "909046014": "beatdrop", "909041009": "feeltheelectricity", "909000001": "hi", "909000003": "provoke", "909000004": "applause", "909000007": "armwave", "909000009": "babyshark", "909000013": "shuffling", "909000016": "dangerousgame", "909000018": "threaten", "909000019": "shakewithme", "909000022": "moonflip", "909000026": "shakeitup", "909000028": "cranekick", "909000031": "jigdance", "909000032": "selfie", "909000033": "soulshaking", "909000035": "healingdance", "909000037": "deathglare", "909000038": "powerofmoney", "909000039": "eatmydust", "909000041": "kungfu", "909000042": "bonappetit", "909000043": "aimfire", "909000044": "swan", "909000046": "teatime", "909000047": "bringiton", "909000049": "fancyhands", "909000051": "shimmy", "909000052": "doggie", "909000053": "challengeon", "909000054": "lasso", "909000056": "emote_135", "909000057": "emote_136", "909000058": "emote_137", "909000059": "emote_138", "909000060": "emote_139", "909000061": "emote_140", "909000062": "emote_141", "909000065": "emote_142", "909000066": "emote_143", "909000069": "emote_144", "909000070": "emote_145", "909000071": "emote_146", "909000072": "cobra", "909000073": "emote_148", "909000074": "emote_149", "909000076": "emote_150", "909000077": "emote_151", "909000078": "emote_152", "909000079": "morepractice", "909000080": "ffws2021", "909000082": "goodgame", "909000083": "greetings", "909000084": "walker", "909000086": "mythosfour", "909000126": "rapswag", "909000127": "battleinstyle", "909000129": "moneythrow", "909000130": "endlessbullets", "909000131": "smoothsway", "909000132": "number1", "909000133": "fireslam", "909000134": "heartbroken", "909000135": "rockpaperscissors", "909000136": "shatteredreality", "909000137": "haloofmusic", "909000138": "burntbbq", "909000139": "switchingsteps", "909000140": "creedslay", "909000143": "helicoptership", "909000144": "kungfutigers", "909000145": "possessedwarrior", "909000150": "raiseyourthumb", "909033003": "comeanddance", "909033007": "ffwsdance", "909033008": "easypeasy", "909033009": "winnerthrow", "909033010": "weightofvictory", "909034001": "chronicle", "909034002": "collapse", "909034003": "flaminggroove", "909034004": "energetic", "909034005": "ridicule", "909034007": "greatconductor", "909034008": "fakedeath", "909034009": "twerk", "909034010": "brheroic", "909034011": "brmaster", "909034012": "csheroic", "909034013": "csmaster", "909034014": "yesido", "909035001": "freemoney", "909035005": "victoriouseagle", "909035006": "flyingsaucer", "909035008": "bobbledance", "909035009": "weighttraining", "909035010": "beautifullove", "909035011": "groovemoves", "909035013": "louderplease", "909035014": "ninjastand", "909035015": "creatorinaction", "909036001": "ghostfloat", "909036002": "shibasurf", "909036003": "waiterwalk", "909036005": "agileboxer", "909036006": "sunbathing", "909036008": "skateboardswag", "909036009": "phantomtamer", "909036010": "signal", "909036011": "eternaldescent", "909036012": "swaggydance", "909036014": "admire", "909037002": "bamboodance", "909037003": "constellationdance", "909037004": "trophygrab", "909037005": "starryhands", "909037006": "yum", "909037007": "happydancing", "909037008": "juggle", "909037009": "neonsign", "909037010": "beasttease", "909037012": "clapdance", "909038001": "influencer", "909038003": "technoblast", "909038004": "valentine", "909038005": "angrywalk", "909038009": "scorpionspin", "909038011": "shallwedance", "909038013": "spinmaster", "909039002": "artisticdance", "909039003": "forwardbackward", "909039007": "grenademagic", "909039008": "ohyeah", "909039009": "graceonwheels", "909039010": "flex", "909039014": "swaggyvsteps", "909040001": "chromaticfinish", "909040002": "smashthefeather", "909040012": "anniversary", "909040013": "wisdomswing", "909040014": "emote_244", "909041004": "flyinginksword", "909041007": "highknees", "909041008": "flar", "909041010": "whacacotton", "909041011": "honorablemention", "909041012": "brgrandmaster", "909041014": "monsterclubbing", "909042002": "moneyrain", "909042003": "frostfirecalling", "909042004": "stompingfoot", "909042005": "thisway", "909042006": "excellentservice", "909042009": "celebrationschuss", "909042011": "dawnvoyage", "909042013": "toiletman", "909042016": "handgrooves", "909042017": "emote_261", "909042018": "kemusan", "909043001": "ribbitrider", "909043002": "innerself", "909043003": "emperortreasure", "909043004": "whysochaos", "909043005": "hugefeast", "909043006": "colorburst", "909043007": "dragonswipe", "909043008": "samba", "909043010": "whatamatch", "909043013": "whatapair", "909044001": "bytemounting", "909044002": "unicyclist", "909044003": "basketrafting", "909044004": "happylamb", "909044005": "paradox", "909044006": "harmoniousparadox", "909044007": "raiseyourthumb2", "909044008": "claphands", "909044009": "donedeal", "909044010": "starcatcher", "909044011": "paradoxwings", "909044016": "honkup", "909045002": "springrocker", "909045003": "giddyup", "909045004": "goosydance", "909045005": "captainvictor", "909045006": "youknowimgood", "909045007": "stepstep", "909045008": "superyay", "909045009": "moonwalk", "909045012": "waggorsseesaw", "909046001": "auraboarder", "909046002": "booyahchamp", "909046003": "controlledcombustion", "909046004": "cheerstovictory", "909046005": "shoeshining", "909046006": "gunspinning", "909046007": "crowdpleaser", "909046008": "nosweat", "909046010": "maxfirepower", "909046011": "canttouchthis", "909046012": "firestarter", "909047002": "aurora", "909047005": "slipperythrone", "909047008": "scissorsavvy", "909047009": "thinker", "909047011": "hiptwists", "909047013": "stormyascent", "909047015": "rasengan", "909047017": "ninjasign", "909047018": "ninjarun", "909047019": "clonejutsu", "909048001": "rescue", "909048002": "midnightperuse", "909048003": "guitargroove", "909048004": "keyboardplayer", "909048005": "ondrums", "909048006": "chacchac", "909048007": "pillowfight", "909048009": "goofycamel", "909048010": "hitasix", "909048011": "flagsummon", "909048012": "swiftsteps", "909048013": "carnivalfunk", "909048014": "slurp", "909048015": "paint", "909048016": "halftime", "909048018": "bailalorocky", "909048019": "emote_332", "909048020": "emote_333", "909048021": "emote_334", "909050003": "finalbattle", "909050005": "fireballjutsu", "909050006": "flyingraijin", "909050008": "hammer", "909050010": "drumtwirl", "909050011": "bunnyaction", "909050012": "broomswoosh", "909050013": "bladefromheart", "909050016": "tacticalmoveout", "909050017": "bunnywiggle", "909050018": "flamingheart", "909050019": "rainorshine", "909050020": "sholay", "909050021": "peakpoints", "909051002": "dream", "909051007": "c1", "909051009": "c2", "909051011": "c3", "909051017": "c4", "909051018": "c5", "909051019": "c6", "909051020": "c7", "909052004": "c8", "909052002": "c9", "909052005": "c10", "909052007": "c11", "909052006": "c12", "909052001": "c13", "909052008": "c14", "909052012": "c15", "909052010": "c16", "909052011": "husky", "909052003": "marching", "909052009": "summoning", "909052013": "parafal", "909052014": "prime", "909052015": "p1", "909052016": "p2", "909049005": "p3", "909049006": "p4", "909049007": "p5", "909049009": "p7", "909055013": "new1", "909055001": "new2", "909055005": "new3", "909055012": "new4", "909055002": "new5", "909055006": "new6", "909055007": "new7", "909055003": "new8", "909049020": "new10", "909055008": "awm", "909050002": "emote_391", "909050009": "emote_397", "909049008": "emote_416", "909056007": "lucky1", "909056011": "lucky2", "909056012": "lucky3", "909056013": "lucky4", "909056014": "lucky5", "909056015": "lucky6"},$=i=>document.getElementById(i),el=t=>document.createElement(t);let cat='ALL',timers=[],shown=21;NM['909056007']="In A Rush";NM['909056008']="Heart Dance";NM['909056009']="Red Pockets";NM['909056010']="Bone Beats";NM['909056011']="Show Badge";NM['909056012']="Bubble Time";NM['909056013']="Relaxing";NM['909056014']="Fist of Confidence";NM['909056015']="Shield Of Honor";NM['909056016']="Boom Boom";
+const R_UNUSED=[['🇮🇳','India','IND'],['🇧🇩','Bangladesh','BD'],['🇵🇰','Pakistan','PK'],['🇻🇳','Vietnam','VN'],['🇹🇭','Thailand','TH'],['🇹🇼','Taiwan','TW'],['🇮🇩','Indonesia','ID'],['🇧🇷','Brazil','BR'],['🇪🇺','Europe','EU'],['🇦🇪','Middle East','ME'],['🇺🇸','North America','NA'],['🇵🇪','South America','SAC']];
+Object.assign(NM,{"909000001": "Hello!", "909000002": "LOL", "909000003": "Provoke", "909000004": "Applause", "909000005": "Dab", "909000006": "Chicken", "909000007": "Arm Wave", "909000008": "Shoot Dance", "909000009": "Baby Shark", "909000010": "Flowers of Love", "909000011": "Mummy Dance", "909000012": "Push-up", "909000013": "Shuffling", "909000014": "FFWC Throne", "909000015": "Dragon Fist", "909000016": "Dangerous Game", "909000017": "Jaguar Dance", "909000018": "Threaten", "909000019": "Shake With Me", "909000020": "Devil's Move", "909000021": "Furious Slam", "909000022": "Moon Flip", "909000023": "Wiggle Walk", "909000024": "Battle Dance", "909000025": "High Five", "909000026": "Shake It Up", "909000027": "Glorious Spin", "909000028": "Crane Kick", "909000029": "Party Dance", "909000032": "Selfie", "909000034": "Pirate's Flag", "909000036": "Top DJ", "909000038": "Power of Money", "909000039": "Eat My Dust", "909000041": "Kongfu", "909000045": "I Heart You", "909000046": "Tea Time", "909000052": "Doggie", "909000055": "I'm Rich!", "909000056": "Make It Rain", "909000057": "Dust Off", "909000058": "Captain Booyah", "909000060": "BOOYAH!", "909000061": "Bhangra", "909000062": "Piece of Cake", "909000063": "AK Max", "909000064": "I'm Saitama!", "909000065": "The Victor", "909000066": "Sii!", "909000067": "Obliteration", "909000068": "Scar Max", "909000069": "Top Scorer", "909000070": "Triple Kicks", "909000071": "Cobra Dance", "909000072": "Predator Pulse", "909000073": "Ground Punch", "909000074": "The Biker", "909000075": "Cobra Rising", "909000076": "One-Finger Pushup", "909000077": "Stage Time", "909000078": "Booyah! Balloon", "909000079": "More Practice", "909000080": "FFWS 2021", "909000081": "M10 Max", "909000085": "XM8 Max", "909000086": "Mythos Four", "909000087": "Champion Grab", "909000088": "Win and Chill", "909000089": "Hadouken", "909000090": "FAMAS Max", "909000091": "Big Smash", "909000093": "All In Control", "909000094": "Debugging", "909000095": "Waggor Wave", "909000096": "Crazy Guitar", "909000098": "UMP Max", "909000121": "Dribble King", "909000123": "Mind It!", "909000124": "Golden Combo", "909000125": "Sick Moves", "909000128": "Ruler's Flag", "909000129": "Money Throw", "909000130": "Endless Bullets", "909000131": "Fire Slam", "909000132": "Heartbroken", "909000133": "Rock Paper Scissors", "909000134": "Shattered Reality", "909000135": "Halo of Music", "909000136": "Burnt BBQ", "909000137": "Switching Steps", "909000138": "Creed Slay", "909000139": "Leap of Fail", "909000141": "Kungfu Tigers", "909000144": "Possessed Warrior", "909033001": "M4A1 Max", "909033002": "MP5 Max", "909033004": "Drop Kick", "909033005": "Sit Down!", "909033006": "BOOYAH Sparks", "909033007": "The FFWS Dance", "909033008": "Easy Peasy", "909033009": "Winner Throw", "909033010": "Weight of Victory", "909034001": "Chronicle of the Sword", "909034002": "The Collapse", "909034003": "Flaming Groove", "909034004": "Energetic", "909034005": "Ridicule", "909034006": "Tease Waggor", "909034007": "Great Conductor", "909034008": "Fake Death", "909034009": "Twerk", "909034010": "BR-Ranked Heroic Emote", "909034011": "BR-Ranked Master Emote", "909034012": "CS-Ranked Heroic Emote", "909034013": "CS-Ranked Master Emote", "909034014": "Yes, I Do", "909035001": "Free Money!", "909035005": "Victorious Eagle", "909035006": "Flying Saucer", "909035007": "Shotgun Max", "909035008": "Bobble Dance", "909035009": "Weight Training", "909035010": "Beautiful Love", "909035011": "Groove Moves", "909035012": "AN94 Max", "909035013": "Louder Please", "909035014": "Ninja Stand", "909035015": "Creator In Action", "909036001": "Ghost Float", "909036002": "Shiba Surf", "909036003": "Waiter Walk", "909036004": "Graffiti Cameraman", "909036005": "Agile Boxer", "909036006": "Sunbathing", "909036008": "Skateboard Swag", "909036009": "Phantom Tamer", "909036010": "The Signal", "909036011": "Eternal Descent", "909036012": "Swaggy Dance", "909036014": "Admire", "909037001": "Reindeer Float", "909037002": "Bamboo Dance", "909037003": "Dance of Constellation", "909037004": "Trophy Grab", "909037005": "Starry Hands", "909037006": "Yum", "909037007": "Happy Dancing", "909037008": "Juggle", "909037009": "Neon Sign", "909037010": "Beast Tease", "909037011": "Fist Max", "909037012": "Clap Dance", "909038001": "The Influencer", "909038003": "Techno Blast", "909038004": "Be My Valentine", "909038005": "Angry Walk", "909038006": "Make Some Noise", "909038008": "Croco Hooray", "909038009": "Scorpio Spin", "909038010": "Thompson Max", "909038011": "Shall We Dance?", "909038012": "G18 Max", "909038013": "Spin Master", "909039001": "Festival Celebration", "909039002": "Artistic Musical Dance", "909039003": "Forward, Backward", "909039004": "Scorpion Friend", "909039005": "Aching Power", "909039006": "Earthly Force", "909039007": "Grenade Magic", "909039008": "Oh Yeah!", "909039009": "Grace On Wheels", "909039010": "Flex", "909039011": "New M10 Max", "909039012": "Fire Beast Tamer", "909039013": "Crimson Tunes", "909039014": "Swaggy V-Steps", "909040001": "The Chromatic Finish", "909040002": "Smash the Feather", "909040003": "Sonorous Steps", "909040004": "Fishing for Wisdom", "909040005": "Chromatic Pop Dance", "909040006": "Chroma Twist Twist", "909040008": "Birth of Justice", "909040009": "Spider-Sense", "909040010": "New M40 Max", "909040011": "Play With Thunderbolt", "909040012": "6th Anniversary Celebration", "909040013": "Wisdom Swing", "909041001": "Thunder Breathing First Form: Thunder Flash", "909041002": "Water Breathing Sixth Form: Whirlpool", "909041003": "Beast Breathing Fifth Fang: Crazy Cutting", "909041004": "Flying Ink Sword", "909041005": "GROZA Max", "909041006": "Dance Puppet, Dance!", "909041007": "High Knees", "909041008": "Bony Fumes", "909041009": "Feel the Electricity", "909041010": "Whac-A-Cotton", "909041011": "Honorable Mention Emote", "909041012": "BR-Ranked Grandmaster Emote", "909041013": "CS-Ranked Grandmaster Emote", "909041014": "Monster Clubbing", "909041015": "Basudara Dance", "909042001": "Stir-Fry Frostfire", "909042002": "Money Rain", "909042003": "Frostfire's Calling", "909042004": "Stomping Foot", "909042005": "This Way", "909042006": "Excellent Service", "909042007": "100 Gloo Sculpture", "909042008": "WD Picker Max", "909042009": "Celebration Schuss", "909042011": "Dawn Voyage Emote", "909042012": "Lamborghini Ride", "909042013": "Hello! Frostfire Style", "909042016": "Hand Grooves", "909042017": "Free Fire Toiletman", "909042018": "Kemusan", "909043001": "Ribbit Rider", "909043002": "Inner Self Mastery", "909043003": "Emperor's Treasure Machine", "909043004": "Why So Chaos?", "909043005": "Huge Feast", "909043006": "Color Burst", "909043007": "Dragon Swipe", "909043008": "Samba", "909043009": "Speed Summon", "909044001": "Byte Mounting", "909044002": "The Unicyclist", "909044003": "Basket Rafting", "909044004": "Happy Lamb Shouldering", "909044005": "Paradox of Enlightenment", "909044006": "Harmonious Paradox", "909044007": "Raise Your Thumb!", "909044015": "The Final Paradox", "909044016": "Honk Up!", "909045001": "Parafal Max", "909045002": "Spring Rocker", "909045003": "Giddy Up!", "909045004": "The Goosy Dance", "909045005": "Captain Victor", "909045010": "A Flower Salute", "909045011": "Little Foxy Run", "909045015": "Floating Meditation", "909045016": "Naatu Naatu", "909045017": "Champion's Walk", "909046001": "Aura Boarder", "909046002": "Who's the Booyah Champ!", "909046003": "Controlled Combustion", "909046006": "Gunspinning", "909046007": "Crowd Pleaser", "909046008": "No Sweat", "909046009": "Magma Quake", "909046010": "Max Firepower", "909046011": "Can't Touch This", "909046012": "Firestarter", "909046013": "FFWS Flag Flair", "909046014": "Beat Drop", "909046015": "Isagi's Spatial Awareness", "909046016": "Nagi's Trapping", "909046017": "Soaring Up", "909047001": "I Won't Bow Down", "909047002": "Aurora Iridescence", "909047004": "Flutter Dash", "909047005": "Slippery Throne", "909047006": "Acceptance Speech", "909047007": "Love Me, Love Me Not", "909047008": "Scissor Savvy", "909047009": "The Thinker", "909047012": "JKT48 No.1", "909047015": "Rasengan", "909047019": "Clone Jutsu", "909048001": "To the Rescue", "909048002": "Midnight Peruse", "909048003": "Guitar Groove", "909048004": "Keyboard Player", "909048005": "On Drums", "909048006": "Chac-Chac", "909048007": "Pillow Fight", "909048010": "Hit a Six!", "909048011": "Flag Summon", "909048014": "Slurp Slurp!", "909048015": "Sketching", "909048016": "Half-Time Chilling", "909048017": "Throw-In", "909049001": "Nailoong Time!", "909049002": "Hand Raise", "909049003": "Kick It Up", "909049006": "Creation Days", "909049007": "Raining Coins", "909049009": "Infinite Loops", "909049010": "P90 Max", "909049011": "Boxing Machine", "909049012": "Open Fire", "909049013": "Comic Barf", "909049016": "Spear Spin", "909049017": "Flag Wave", "909049018": "Disco Dazzle", "909050002": "Reanimation Jutsu", "909050005": "Fire Style: Fireball Jutsu", "909050006": "Flying Raijin Jutsu", "909050008": "Hammer Slam", "909050009": "The Rings", "909050010": "Drum Twirl", "909050011": "Bunny Action", "909050012": "Broom Swoosh", "909050013": "Blade from Heart", "909050017": "Bunny Wiggle", "909050018": "Flaming Heart", "909050019": "Rain or Shine", "909050020": "Sholay", "909050021": "Peak Points", "909051003": "M60 Max", "909053001": "Victory Trumpet", "909053002": "Eclipse Creation", "909053003": "Power of Eclipse", "909053004": "Undersea Wriggle", "909053005": "Reverse Penalty!", "909053006": "Winning Kick", "909053007": "Keepie Uppie", "909053008": "VAR Review", "909053009": "Sweeten Up", "909053010": "Sculpted Stills", "909053011": "Multitasking", "909054001": "The Champion Is Here!", "909054002": "Mark of Honor", "909054003": "Left Right Sway", "909054004": "Aug Max", "909054005": "Anniversary Parade", "909054006": "Celebration Dance", "909054007": "Volcanic Fury", "909054008": "Scarlet Finish", "909054009": "Cotton All Over", "909054010": "Keytar Jam", "909054011": "Kitten Accordion", "909054012": "Smooth Jam", "909054013": "Drum Jam", "909054014": "Trophy Lift", "909054015": "Baa Baa Knit", "909054016": "Spotless", "909054017": "Heart Swing", "909054020": "Anniversary Parade", "909055001": "Alien X Power", "909055002": "Turkey Balloon", "909055003": "Lion Dancing", "909055004": "Crawl Out", "909055005": "Nãããããão!", "909055006": "Cosmic Vortex", "909055007": "Cosmic Powershot", "909055008": "Tornado Push", "909055009": "Flame Attack!", "909055010": "Silent Sting", "909055011": "Strange Power", "909055012": "Beast Pound", "909055013": "Firefig Showcase", "909056002": "Skate Party", "909056003": "Star Aurora", "909056004": "Star Lamp", "909056005": "Decennium Shot", "909056007": "In A Rush", "909056008": "Heart Dance", "909056009": "Bubble Time", "909056010": "Bone Beats", "909056011": "Show Badge", "909056012": "Red Pockets", "909056013": "Relaxing", "909056014": "Fist of Confidence", "909056015": "Shield Of Honor", "909056016": "Boom Boom"});const TOP=["909000075", "909000002", "909000034", "909042007", "909035012", "909000068", "909000085", "909000063", "909035007", "909038012", "909033002", "909051003", "909037011", "909000081", "909000090", "909049010", "909038010", "909033001", "909000098", "909040010", "909054001"];C.ALL=[...TOP,...C.ALL.filter(i=>!TOP.includes(i))];
+
+let selectedRegion = "Bangladesh";
+let activeFilter = "ALL";
+let visibleCount = 21;
+let notificationTimer;
+
+const regions = [
+  ["🇧🇩","Bangladesh"],["🇮🇳","India"],["🇸🇬","Singapore"],
+  ["🇧🇷","Brazil"],["🇮🇩","Indonesia"],["🇹🇭","Thailand"],
+  ["🇲🇾","Malaysia"],["🇵🇰","Pakistan"],["🇺🇸","USA"],["🇪🇺","Europe"]
+];
+
+function notify(message){
+  const box = $("m");
+  box.textContent = message;
+  box.style.display = "block";
+  clearTimeout(notificationTimer);
+  notificationTimer = setTimeout(()=>box.style.display="none",3000);
+}
+
+/* REGION MENU */
+regions.forEach(([flag,name])=>{
+  const btn = el("button");
+  btn.textContent = flag+" "+name;
+  if(name === selectedRegion) btn.classList.add("on");
+  btn.addEventListener("click",()=>{
+    if(name !== "Bangladesh"){
+      $("rm").hidden = true;
+      $("rb").setAttribute("aria-expanded","false");
+      notify("Coming soon");
+      return;
+    }
+    selectedRegion = name;
+    $("rb").textContent = flag+" "+name;
+    $("rm").hidden = true;
+    $("rb").setAttribute("aria-expanded","false");
+    $("rm").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===btn));
+    notify("Region selected: "+name);
+  });
+  $("rm").appendChild(btn);
+});
+$("rb").textContent = "🇧🇩 Bangladesh";
+$("rb").addEventListener("click",()=>{
+  $("rm").hidden = !$("rm").hidden;
+  $("rb").setAttribute("aria-expanded",String(!$("rm").hidden));
+});
+
+/* EMOTE ID + IMAGE LOADER */
+function renderEmotes(){
+  const query = $("search").value.trim().toLowerCase();
+  const source = (window.EMOTE_C && window.EMOTE_C[activeFilter]) || [];
+  const filtered = source.filter(id=>{
+    const name = NM[id] || "Emote";
+    return (id+" "+name).toLowerCase().includes(query);
+  });
+
+  $("g").replaceChildren();
+  const shownList = filtered.slice(0,visibleCount);
+
+  shownList.forEach(id=>{
+    const card = el("div");
+    card.className = "card";
+
+    const imagePath = H[id] || HD[id] || P[id];
+    let image;
+    if(imagePath){
+      image = el("img");
+      image.className = "emoji";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.src = imagePath;
+      image.alt = NM[id] || ("Emote "+id);
+      image.onerror = ()=>{
+        image.replaceWith(Object.assign(el("div"),{
+          className:"emoji",
+          textContent:"🖼️"
+        }));
+      };
+    }else{
+      image = el("div");
+      image.className = "emoji";
+      image.textContent = "🖼️";
+    }
+
+    const title = el("b");
+    title.textContent = NM[id] || "Emote";
+
+    const emoteId = el("small");
+    emoteId.textContent = "ID: "+id;
+
+    const send = el("button");
+    send.className = "send";
+    send.textContent = "SEND";
+    send.addEventListener("click", async ()=>{
+      const teamCode = $("teamCode").value.trim();
+      const uids = ["uid1","uid2","uid3","uid4","uid5"]
+        .map(key => $(key).value.trim())
+        .filter(uid => uid !== "");
+      if(!teamCode){
+        notify("Please enter Team Code!");
+        $("teamCode").focus();
+        return;
+      }
+      if(uids.length === 0){
+        notify("Please enter at least 1 Player UID!");
+        $("uid1").focus();
+        return;
+      }
+      if(!uids.every(uid => /^\d+$/.test(uid))){
+        notify("Invalid Player UID!");
+        return;
+      }
+      send.disabled = true;
+      send.textContent = "SENDING...";
+      try{
+        const params = new URLSearchParams({tc:teamCode, id:id});
+        uids.forEach((uid, index) => params.set("uid"+(index+1), uid));
+        const response = await fetch("/emote?"+params.toString(), {
+          method:"GET", headers:{"Accept":"application/json, text/plain, */*"}
+        });
+        const body = await response.text();
+        let result = body;
+        try{
+          const data = JSON.parse(body);
+          result = data.message || data.msg || data.error || body;
+        }catch(_){}
+        if(!response.ok) throw new Error(result || ("HTTP "+response.status));
+
+        // Show the selected emote's name instead of the raw API JSON response.
+        notify("Sent " + (NM[id] || ("Emote " + id)));
+      }catch(error){
+        notify("Emote failed: "+(error.message || "API connection error"));
+      }finally{
+        send.disabled = false;
+        send.textContent = "SEND";
+      }
+    });
+
+    card.append(image,title,emoteId,send);
+    $("g").appendChild(card);
+  });
+
+  $("none").hidden = shownList.length !== 0;
+  $("more").hidden = filtered.length <= visibleCount;
+}
+
+$("search").addEventListener("input",()=>{
+  visibleCount = 21;
+  renderEmotes();
+});
+
+$("f").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    activeFilter = btn.dataset.filter;
+    $("f").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===btn));
+    visibleCount = 21;
+    renderEmotes();
+  });
+});
+
+$("more").addEventListener("click",()=>{
+  visibleCount += 21;
+  renderEmotes();
+});
+
+/* NAVIGATION */
+function showPage(page){
+  const isEmote = page === "emote";
+  $("a").hidden = !isEmote;
+  $("b").hidden = isEmote;
+  $("t1").classList.toggle("on",isEmote);
+  $("t2").classList.toggle("on",!isEmote);
+}
+$("t1").addEventListener("click",()=>showPage("emote"));
+$("t2").addEventListener("click",()=>showPage("group"));
+
+/* 5 GROUP API */
+$("s").addEventListener("click", async ()=>{
+  const uid = $("u").value.trim();
+  if(!uid){
+    $("st").textContent = "Please enter your Free Fire UID!";
+    return;
+  }
+  if(!/^\d+$/.test(uid)){
+    $("st").textContent = "Invalid UID!";
+    return;
+  }
+  const button = $("s");
+  button.disabled = true;
+  button.textContent = "Creating...";
+  $("st").textContent = "Creating 5 Player Group...";
+  try{
+    const response = await fetch(
+      "/group?"+new URLSearchParams({uid}).toString(),
+      {method:"GET", headers:{"Accept":"application/json, text/plain, */*"}}
+    );
+    const body = await response.text();
+    let result = body;
+    try{
+      const data = JSON.parse(body);
+      result = data.message || data.msg || data.error || body;
+    }catch(_){}
+    if(!response.ok) throw new Error(result || ("HTTP "+response.status));
+    $("st").textContent = typeof result === "string" && result.trim()
+      ? result : "5 Player Group created successfully!";
+    notify("Group request successful!");
+  }catch(error){
+    $("st").textContent = "Group creation failed: "+(error.message || "API connection error");
+    notify("Group creation failed!");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Create 5 Player";
+  }
+});
+
+/* INITIALIZE */
+renderEmotes();
+</script>
+
+</body>
+</html>
